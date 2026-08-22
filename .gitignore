@@ -1,0 +1,41 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# C / Rust Build Artifacts
+target/
+*.o
+*.so
+*.dylib
+*.dll
+
+# Environment & Configs
+.env
+.env.*
+!.env.example
+config.py
+
+# Virtual Environments
+venv/
+.venv/
+assistant_env/
+env/
+
+# Audio Data & Run Caches
+audio_files/*
+!audio_files/temp_files_live_here.txt
+.chatgpt-automation-runs/
+*.wav
+*.mp3
+
+# Jupyter / Scratch / Logs
+*.ipynb
+test.ipynb
+*.log
+test.py
+trash/
+run_MarinaAI.sh
+run_MarinaAI.bat
+.chatgpt-automation-runs

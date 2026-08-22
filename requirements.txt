@@ -1,0 +1,13 @@
+anthropic
+clipboard
+keyboard
+numpy
+openai
+pydub
+python-dotenv
+pynput
+sounddevice
+soundfile
+tiktoken
+requests
+PyAudio

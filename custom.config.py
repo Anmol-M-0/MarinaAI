@@ -1,0 +1,107 @@
+
+## MAKE A COPY OF THIS CALLED config.py
+VERBOSE = True
+USE_GPU = False  # Set to True to use GPU acceleration. Refer to the README for instructions on installing PyTorch with CUDA support.
+
+
+### COMPLETIONS API SETTINGS  ###
+# Just uncomment the ONE api you want to use
+
+### LOCAL OPTIONS ###
+
+## OLLAMA COMPLETIONS API EXAMPLE ##
+# COMPLETIONS_API = "ollama"
+# COMPLETION_MODEL = "llama3"
+# OLLAMA_API_BASE_URL = "http://localhost:11434" #This should be the defualt
+
+## LM Studio COMPLETIONS API EXAMPLE ##
+# COMPLETIONS_API = "lm_studio" 
+# COMPLETION_MODEL = "local-model" # You dont need to update this
+# LM_STUDIO_API_BASE_URL = "http://localhost:1234/v1" #This should be the defualt
+
+
+### Hosted APIS ###
+
+## ANTHROPIC COMPLETIONS API EXAMPLE ##
+# COMPLETIONS_API = "anthropic" 
+# COMPLETION_MODEL = "claude-3-sonnet-20240229" 
+
+## TOGETHER COMPLETIONS API EXAMPLE ##
+# COMPLETIONS_API = "together"
+# COMPLETION_MODEL = "meta-llama/Llama-3-8b-chat-hf" 
+
+## OPENAI COMPLETIONS API EXAMPLE ##
+# COMPLETIONS_API = "openai"
+# COMPLETION_MODEL = "gpt-4-0125-preview"
+
+## PERPLEXITY COMPLETIONS API EXAMPLE ##
+# COMPLETIONS_API = "perplexity"
+# COMPLETION_MODEL = "llama-3-sonar-small-32k-online"
+
+## OPENROUTER COMPLETIONS API EXAMPLE ##
+COMPLETIONS_API = "openrouter"
+llama3='meta-llama/llama-3-8b-instruct:free'
+gemma='google/gemma-7b-it:free'
+toppy='undi95/toppy-m-7b:free' # uncensored
+eagle='recursal/eagle-7b'
+town='recursal/rwkv-5-3b-ai-town'
+world='rwkv/rwkv-5-world-3b'
+phi3_medium='microsoft/phi-3-medium-128k-instruct:free'
+phi3_mini='microsoft/phi-3-mini-128k-instruct:free'
+mythomyst='gryphe/mythomist-7b:free'
+openchat='openchat/openchat-7b:free'
+zephyr='huggingfaceh4/zephyr-7b-beta:free'
+mistral='mistralai/mistral-7b-instruct:free'
+capybara='nousresearch/nous-capybara-7b:free'
+# vision
+hermes='nousresearch/nous-hermes-2-vision-7b'
+
+COMPLETION_MODEL = llama3
+
+### Transcription API Settings ###
+
+## Faster Whisper local transcription ###
+TRANSCRIPTION_API = "FasterWhisper" # this will use the local whisper model
+WHISPER_MODEL = "tiny.en" # If you prefer not to use english set it to "tiny", if the transcription quality is too low then set it to "base" but this will be a little slower
+BEAM_SIZE = 5
+
+
+## OPENAI Hosted Transcription ###
+# TRANSCRIPTION_API = "openai" # this will use the hosted openai api
+
+
+
+### TTS SETTINGS ###
+# TTS_ENGINE="openai" # 'piper' or 'openai' piper is local and fast but openai is better sounding
+TTS_ENGINE="piper" # 'piper' or 'openai' piper is local and fast but openai is better sounding
+
+PIPER_VOICE = "default_female_voice"
+# OPENAI_VOICE = "nova"
+
+### PROMPTS ###
+ACTIVE_PROMPT = "default_prompt" #Right now there is only 1 prompt
+
+### HOTKEYS ###
+CANCEL_HOTKEY = 'alt+ctrl+e'
+CLEAR_HISTORY_HOTKEY = 'alt+ctrl+w'
+RECORD_HOTKEY = 'alt+ctrl+r'
+SUPPRESS_NATIVE_HOTKEYS = True # Suppress the native system functionality of the defined hotkeys above (Windows only)
+
+
+### MISC ###
+HOTKEY_DELAY = 0.5
+AUDIO_FILE_DIR = "audio_files"
+MAX_TOKENS = 8000 #Max tokens allowed in memory at once
+START_SEQ = "-CLIPSTART-" #the model is instructed to place any text for the clipboard between the start and end seq
+END_SEQ = "-CLIPEND-" #the model is instructed to place any text for the clipboard between the start and end seq
+
+
+### AUDIO SETTINGS ###
+BASE_VOLUME = 1 
+FS = 11025   
+START_SOUND_VOLUME = 0.05
+END_SOUND_VOLUME = 0.05
+CANCEL_SOUND_VOLUME = 0.09
+MIN_RECORDING_DURATION = 0.3
+MAX_RECORDING_DURATION= 600 # If you record for more than 10 minutes, the recording will stop automatically
+
